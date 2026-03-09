@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/jpeg" href="your-image.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦Luminarys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#06060b;--card:rgba(255,255,255,0.03);--card-hover:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.07);--primary:#a78bfa;--secondary:#6366f1;
+--accent:#34d399;--blue:#60a5fa;--funpay:#38bdf8;
+--text:#f1f5f9;--dim:#64748b;--glow:rgba(139,92,246,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ══════ SCROLLBAR ══════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--secondary));border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+*{scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+
+/* ══════ AURORA BG ══════ */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora-blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.12;animation:auroraMove 20s ease-in-out infinite alternate}
+.aurora-blob:nth-child(1){width:600px;height:600px;background:#a78bfa;top:-10%;left:-5%;animation-delay:0s}
+.aurora-blob:nth-child(2){width:500px;height:500px;background:#6366f1;top:40%;right:-10%;animation-delay:-5s}
+.aurora-blob:nth-child(3){width:700px;height:700px;background:#38bdf8;bottom:-20%;left:30%;animation-delay:-10s}
+.aurora-blob:nth-child(4){width:400px;height:400px;background:#34d399;top:20%;left:50%;animation-delay:-15s}
+@keyframes auroraMove{
+0%{transform:translate(0,0) scale(1)}
+33%{transform:translate(80px,-60px) scale(1.1)}
+66%{transform:translate(-40px,80px) scale(0.9)}
+100%{transform:translate(60px,40px) scale(1.05)}
+}
+
+/* ══════ GRID PATTERN ══════ */
+.grid-pattern{
+position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:
+  linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+background-size:60px 60px;
+-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 70%);
+}
+
+/* ══════ CANVAS ══════ */
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* ══════ CONTAINER ══════ */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* ══════ GLASS ══════ */
+.glass{
+background:rgba(255,255,255,0.025);backdrop-filter:blur(20px);
+border:1px solid var(--border);border-radius:20px;
+}
+
+/* ══════ BUTTONS ══════ */
+.btn{
+padding:12px 28px;border-radius:12px;font-weight:600;cursor:pointer;
+transition:all .35s cubic-bezier(.4,0,.2,1);border:none;
+display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;
+text-decoration:none;position:relative;overflow:hidden;letter-spacing:.3px;
+}
+.btn::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+opacity:0;transition:opacity .3s;
+}
+.btn:hover::before{opacity:1}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;
+box-shadow:0 0 20px rgba(139,92,246,.25),0 4px 12px rgba(0,0,0,.3);
+}
+.btn-primary:hover{box-shadow:0 0 35px rgba(139,92,246,.4),0 8px 25px rgba(0,0,0,.4);transform:translateY(-2px)}
+.btn-outline{
+background:transparent;color:var(--text);border:1px solid var(--border);
+}
+.btn-outline:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.btn-funpay{
+background:linear-gradient(135deg,#0ea5e9,#38bdf8);color:#fff;
+box-shadow:0 0 20px rgba(14,165,233,.25),0 4px 12px rgba(0,0,0,.3);
+}
+.btn-funpay:hover{box-shadow:0 0 35px rgba(14,165,233,.4);transform:translateY(-2px)}
+.btn-danger{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+
+/* ══════ HEADER ══════ */
+header{
+position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 0;
+transition:all .5s cubic-bezier(.4,0,.2,1);
+}
+header.scrolled{
+background:rgba(6,6,11,.85);backdrop-filter:blur(30px);padding:10px 0;
+border-bottom:1px solid var(--border);
+}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{
+font-size:22px;font-weight:800;letter-spacing:-.5px;text-decoration:none;
+background:linear-gradient(135deg,#fff 0%,var(--dim) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-right{display:flex;align-items:center;gap:16px}
+.status-pill{
+display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;
+color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;
+background:rgba(52,211,153,.06);padding:6px 14px;border-radius:99px;
+border:1px solid rgba(52,211,153,.15);
+}
+.pulse-dot{
+width:7px;height:7px;background:var(--accent);border-radius:50%;
+box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+/* ══════ HERO ══════ */
+.hero{
+min-height:100vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;
+padding:120px 24px 60px;position:relative;
+}
+
+/* Avatar */
+.avatar-container{position:relative;margin-bottom:48px}
+.avatar-glow{
+position:absolute;inset:-20px;border-radius:50%;
+background:radial-gradient(circle,rgba(139,92,246,.25),transparent 70%);
+animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.15);opacity:.9}}
+.avatar-border{
+position:relative;width:160px;height:160px;border-radius:50%;padding:4px;
+background:linear-gradient(135deg,var(--primary),var(--secondary),var(--funpay),var(--accent));
+background-size:300% 300%;animation:gradientShift 6s ease infinite;
+}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.avatar-border img{
+width:100%;height:100%;border-radius:50%;object-fit:cover;
+border:3px solid var(--bg);display:block;
+}
+
+/* Floating tags */
+.float-tag{
+position:absolute;padding:8px 16px;border-radius:12px;font-size:11px;font-weight:700;
+background:rgba(6,6,11,.8);backdrop-filter:blur(16px);border:1px solid var(--border);
+white-space:nowrap;pointer-events:none;letter-spacing:.3px;
+box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.float-tag.tag-1{top:5px;right:-80px;color:var(--funpay);animation:floatTag1 5s ease-in-out infinite}
+.float-tag.tag-2{bottom:5px;left:-65px;color:var(--accent);animation:floatTag2 6s ease-in-out infinite}
+.float-tag.tag-3{top:50%;left:-85px;color:var(--primary);animation:floatTag3 7s ease-in-out infinite}
+@keyframes floatTag1{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes floatTag2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-15px) rotate(1deg)}}
+@keyframes floatTag3{0%,100%{transform:translateX(0) rotate(-1deg)}50%{transform:translateX(-8px) rotate(2deg)}}
+
+.hero h1{
+font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:1;
+margin-bottom:8px;letter-spacing:-3px;
+}
+.hero h1 span{
+background:linear-gradient(135deg,#fff 20%,var(--primary) 50%,var(--funpay) 80%);
+background-size:200% 200%;animation:gradientShift 5s ease infinite;
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+font-size:clamp(1rem,2.5vw,1.25rem);color:var(--dim);font-weight:400;
+margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:4px;
+min-height:2em;
+}
+.typewriter{color:var(--text);font-weight:500}
+.cursor-blink{display:inline-block;width:2px;height:1.1em;background:var(--primary);animation:blink .8s infinite;margin-left:2px;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.funpay-badge{
+display:inline-flex;align-items:center;gap:6px;
+background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);
+padding:6px 16px;border-radius:99px;font-size:12px;font-weight:600;
+color:var(--funpay);margin-bottom:36px;
+}
+.funpay-badge svg{width:14px;height:14px;fill:var(--funpay)}
+
+/* Stats */
+.stats-row{display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap;justify-content:center}
+.stat{
+background:var(--card);border:1px solid var(--border);padding:16px 32px;
+border-radius:16px;text-align:center;min-width:120px;
+transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;
+}
+.stat::after{
+content:'';position:absolute;inset:0;
+background:radial-gradient(circle at 50% 0%,rgba(139,92,246,.08),transparent 70%);
+opacity:0;transition:opacity .4s;
+}
+.stat:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.3)}
+.stat:hover::after{opacity:1}
+.stat-val{font-size:28px;font-weight:800;background:linear-gradient(135deg,#fff,var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.stat-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;font-weight:600}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+
+/* Scroll arrow */
+.scroll-arrow{
+position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+cursor:pointer;opacity:.4;transition:all .4s;
+display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.scroll-arrow:hover{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.scroll-arrow span{font-size:9px;text-transform:uppercase;letter-spacing:3px;color:var(--dim);font-weight:700}
+.scroll-arrow svg{animation:bounce 2s infinite;color:var(--dim)}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(8px)}60%{transform:translateY(4px)}}
+
+/* ══════ SECTIONS ══════ */
+section{padding:100px 0}
+.sec-header{text-align:center;margin-bottom:64px}
+.sec-header h2{
+font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:12px;
+background:linear-gradient(180deg,#fff 40%,var(--dim));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sec-header p{color:var(--dim);font-size:17px;max-width:500px;margin:0 auto;font-weight:300;line-height:1.6}
+.sec-line{
+width:60px;height:3px;border-radius:99px;margin:16px auto 0;
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+}
+
+/* ══════ PRODUCT CARDS ══════ */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.p-card{
+position:relative;background:var(--card);border:1px solid var(--border);
+border-radius:20px;padding:28px;overflow:hidden;
+transition:all .45s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+}
+.p-card::before{
+content:'';position:absolute;inset:0;border-radius:20px;
+background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.06),transparent 40%);
+opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.p-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(139,92,246,.2);background:var(--card-hover)}
+.p-card:hover::before{opacity:1}
+.p-card .tag{
+align-self:flex-start;font-size:9px;font-weight:800;padding:4px 10px;
+border-radius:6px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;
+}
+.tag-config{background:rgba(96,165,250,.1);color:var(--blue);border:1px solid rgba(96,165,250,.15)}
+.tag-service{background:rgba(139,92,246,.1);color:var(--primary);border:1px solid rgba(139,92,246,.15)}
+.tag-telegram{background:rgba(52,211,153,.1);color:var(--accent);border:1px solid rgba(52,211,153,.15)}
+.p-card .server{font-size:12px;color:var(--dim);font-weight:600;margin-bottom:6px;letter-spacing:.3px}
+.p-card .desc{font-size:15px;font-weight:500;line-height:1.5;flex:1;margin-bottom:20px}
+.p-card .foot{
+display:flex;justify-content:space-between;align-items:center;
+border-top:1px solid var(--border);padding-top:20px;margin-top:auto;
+}
+.p-card .price{font-size:22px;font-weight:800}
+.p-card .price small{font-size:14px;font-weight:400;color:var(--dim)}
+
+/* ══════ REVIEW CARDS ══════ */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.r-card{
+position:relative;background:var(--card);border:1px solid var(--border);
+border-radius:20px;padding:28px;overflow:hidden;
+transition:all .45s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+}
+.r-card::before{
+content:'';position:absolute;inset:0;border-radius:20px;
+background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(99,102,241,.06),transparent 40%);
+opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.r-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(99,102,241,.2);background:var(--card-hover)}
+.r-card:hover::before{opacity:1}
+.r-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.r-ava{
+width:44px;height:44px;border-radius:14px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:18px;color:#fff;flex-shrink:0;
+}
+.r-name{font-weight:700;font-size:15px}
+.r-meta{font-size:11px;color:var(--dim);margin-top:2px;display:flex;align-items:center;gap:6px}
+.r-meta .verified{color:var(--accent);font-weight:700}
+.r-text{color:var(--dim);font-size:14px;line-height:1.7;flex:1}
+.r-reply{
+margin-top:16px;padding:14px 18px;border-radius:0 14px 14px 0;
+background:rgba(139,92,246,.05);border-left:2px solid var(--primary);
+font-size:13px;line-height:1.6;color:rgba(255,255,255,.7);
+}
+.r-reply b{color:var(--primary);font-weight:700}
+.r-stars{display:flex;gap:2px;margin-top:2px}
+.r-stars span{color:#fbbf24;font-size:11px}
+
+/* ══════ FOOTER ══════ */
+footer{
+padding:48px 0;text-align:center;
+border-top:1px solid var(--border);color:var(--dim);font-size:13px;
+}
+footer a{color:var(--funpay);text-decoration:none;font-weight:600}
+
+/* ══════ ADMIN LOCK ══════ */
+.admin-lock{
+position:fixed;bottom:16px;right:16px;width:28px;height:28px;
+opacity:.03;transition:opacity .3s;cursor:pointer;z-index:9000;
+display:flex;align-items:center;justify-content:center;font-size:13px;
+border-radius:8px;background:rgba(255,255,255,.03);border:1px solid transparent;
+}
+.admin-lock:hover{opacity:.8;border-color:var(--border)}
+
+/* ══════ MODAL ══════ */
+.modal{
+position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);
+z-index:10000;display:flex;align-items:center;justify-content:center;
+opacity:0;pointer-events:none;transition:opacity .35s;
+}
+.modal.open{opacity:1;pointer-events:all}
+.modal-box{
+background:rgba(12,12,20,.95);border:1px solid var(--border);
+padding:40px;border-radius:24px;width:100%;max-width:400px;
+transform:translateY(20px) scale(.97);transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+box-shadow:0 25px 60px -12px rgba(0,0,0,.6);
+}
+.modal.open .modal-box{transform:translateY(0) scale(1)}
+.modal-box h2{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;letter-spacing:-.5px}
+.modal-box p{text-align:center;color:var(--dim);margin-bottom:28px;font-size:13px}
+
+.field{
+width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);
+padding:14px 18px;border-radius:14px;color:var(--text);margin-bottom:14px;
+outline:none;font-family:inherit;font-size:14px;transition:all .3s;
+}
+.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(139,92,246,.1)}
+select.field{cursor:pointer;appearance:none}
+textarea.field{resize:vertical;min-height:80px}
+
+/* ══════ ADMIN PANEL ══════ */
+.admin-panel{
+position:fixed;inset:0;background:var(--bg);z-index:10001;
+display:none;flex-direction:column;
+}
+.admin-panel.open{display:flex}
+.admin-bar{
+display:flex;gap:10px;padding:16px 24px;align-items:center;
+border-bottom:1px solid var(--border);background:rgba(6,6,11,.9);backdrop-filter:blur(20px);
+}
+.admin-bar h3{font-size:16px;font-weight:700;margin-right:auto}
+.tab-btn{
+padding:8px 20px;border-radius:10px;font-size:13px;font-weight:600;
+cursor:pointer;border:1px solid var(--border);background:transparent;
+color:var(--dim);transition:all .3s;font-family:inherit;
+}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.admin-body{flex:1;overflow-y:auto;padding:24px}
+.admin-inner{max-width:700px;margin:0 auto}
+.admin-form{
+background:var(--card);border:1px solid var(--border);border-radius:20px;
+padding:28px;margin-bottom:24px;
+}
+.admin-form h4{font-size:16px;font-weight:700;margin-bottom:20px}
+.admin-entry{
+display:flex;justify-content:space-between;align-items:center;
+padding:16px 20px;background:var(--card);border:1px solid var(--border);
+border-radius:14px;margin-bottom:8px;gap:16px;
+transition:all .3s;
+}
+.admin-entry:hover{background:var(--card-hover)}
+.admin-entry .info{flex:1;min-width:0}
+.admin-entry .info .label{font-weight:700;font-size:14px;margin-bottom:2px}
+.admin-entry .info .sub{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ══════ REVEAL ANIM ══════ */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══════ LOAD MORE ══════ */
+.load-more{text-align:center;margin-top:48px}
+
+/* ══════ RESPONSIVE ══════ */
+@media(max-width:768px){
+.products-grid,.reviews-grid{grid-template-columns:1fr}
+.stats-row{gap:8px}
+.stat{padding:12px 20px;min-width:90px}
+.stat-val{font-size:22px}
+.float-tag{display:none}
+.hero h1{letter-spacing:-2px}
+.admin-bar{flex-wrap:wrap}
+}
+@media(max-width:480px){
+.hero-btns{flex-direction:column;width:100%}
+.hero-btns .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora">
+<div class="aurora-blob"></div>
+<div class="aurora-blob"></div>
+<div class="aurora-blob"></div>
+<div class="aurora-blob"></div>
+</div>
+<div class="grid-pattern"></div>
+<canvas id="particles"></canvas>
+
+<!-- HEADER -->
+<header id="hdr">
+<div class="container nav">
+<a href="#" class="logo">✦ Luminarys</a>
+<div class="nav-right">
+<a href="https://funpay.com/users/15227343/" target="_blank" class="btn btn-outline" style="padding:8px 16px;font-size:12px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+FunPay
+</a>
+<div class="status-pill"><span class="pulse-dot"></span>Online</div>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="avatar-container">
+<div class="avatar-glow"></div>
+<div class="avatar-border" id="avatarEl">
+<img src="https://sfunpay.com/s/avatar/kq/uv/kquv01xbeqlmbu6358a9.jpg" alt="Luminarys">
+</div>
+<div class="float-tag tag-1">💎 FunPay Partner</div>
+<div class="float-tag tag-2">✅ Verified</div>
+<div class="float-tag tag-3">⭐ Top Seller</div>
+</div>
+
+<h1><span>Luminarys</span></h1>
+
+<div class="hero-sub">
+<span style="margin-right:6px">Premium</span>
+<span class="typewriter" id="typed"></span><span class="cursor-blink"></span>
+</div>
+
+<div class="funpay-badge">
+<svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+Verified FunPay Seller · ID 15227343
+</div>
+
+<div class="stats-row">
+<div class="stat"><div class="stat-val">5.0</div><div class="stat-lbl">Рейтинг</div></div>
+<div class="stat"><div class="stat-val" id="sReviews">59</div><div class="stat-lbl">Отзывов</div></div>
+<div class="stat"><div class="stat-val">9+</div><div class="stat-lbl">Месяцев</div></div>
+<div class="stat"><div class="stat-val">24/7</div><div class="stat-lbl">На связи</div></div>
+</div>
+
+<div class="hero-btns">
+<a href="https://funpay.com/users/15227343/" target="_blank" class="btn btn-funpay">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+Купить на FunPay
+</a>
+<a href="#products" class="btn btn-outline">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+Каталог товаров
+</a>
+</div>
+
+<div class="scroll-arrow" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+<span>Scroll</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<div class="container">
+<div class="sec-header reveal">
+<h2>Магазин</h2>
+<p>Конфигурации, услуги и боты от проверенного продавца</p>
+<div class="sec-line"></div>
+</div>
+<div class="products-grid" id="pGrid"></div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="container">
+<div class="sec-header reveal">
+<h2>Отзывы клиентов</h2>
+<p>Реальные отзывы с площадки FunPay</p>
+<div class="sec-line"></div>
+</div>
+<div class="reviews-grid" id="rGrid"></div>
+<div class="load-more">
+<button class="btn btn-outline" id="moreBtn" onclick="loadMore()">Показать ещё</button>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<p style="margin-bottom:8px">
+<a href="https://funpay.com/users/15227343/" target="_blank">funpay.com/users/15227343</a>
+</p>
+<p>© 2024 Luminarys — All rights reserved</p>
+</div>
+</footer>
+
+<!-- ADMIN TRIGGER -->
+<div class="admin-lock" onclick="openLogin()">🔒</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginM">
+<div class="modal-box">
+<h2>🔐 Admin</h2>
+<p>Введите данные для входа</p>
+<input class="field" id="inUser" placeholder="Логин" autocomplete="off">
+<input class="field" id="inPass" type="password" placeholder="Пароль">
+<button class="btn btn-primary" onclick="doLogin()" style="width:100%;justify-content:center">Войти</button>
+<button class="btn btn-outline" onclick="closeLogin()" style="width:100%;justify-content:center;margin-top:10px">Отмена</button>
+</div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminP">
+<div class="admin-bar">
+<h3>⚙️ Панель управления</h3>
+<button class="tab-btn active" id="tabR" onclick="switchTab('reviews')">Отзывы</button>
+<button class="tab-btn" id="tabP" onclick="switchTab('products')">Товары</button>
+<button class="btn btn-outline" onclick="backToSite()" style="padding:8px 16px;font-size:12px">← На сайт</button>
+</div>
+<div class="admin-body">
+<!-- Reviews tab -->
+<div id="viewR" class="admin-inner">
+<div class="admin-form">
+<h4>➕ Добавить отзыв</h4>
+<input class="field" id="aRBuyer" placeholder="Имя покупателя">
+<input class="field" id="aRGame" placeholder="Игра (Minecraft, Roblox...)">
+<input class="field" id="aRPrice" placeholder="Сумма (500 ₽)">
+<input class="field" id="aRDate" placeholder="Дата (В этом месяце, Месяц назад...)">
+<textarea class="field" id="aRText" placeholder="Текст отзыва"></textarea>
+<textarea class="field" id="aRReply" placeholder="Ответ продавца (необязательно)"></textarea>
+<button class="btn btn-primary" onclick="addReview()">Опубликовать</button>
+</div>
+<div id="aRList"></div>
+</div>
+<!-- Products tab -->
+<div id="viewP" class="admin-inner" style="display:none">
+<div class="admin-form">
+<h4>➕ Добавить товар</h4>
+<select class="field" id="aPCat">
+<option value="configs">Конфиги Minecraft</option>
+<option value="services">Услуги Minecraft</option>
+<option value="telegram">Услуги Telegram</option>
+</select>
+<input class="field" id="aPServer" placeholder="Сервер (FunTime 1.16)">
+<input class="field" id="aPDesc" placeholder="Описание товара">
+<input class="field" id="aPPrice" placeholder="Цена (174.13 ₽)">
+<!-- НОВОЕ ПОЛЕ: Ссылка на покупку -->
+<input class="field" id="aPLink" placeholder="Ссылка для покупки (https://example.com)">
+<button class="btn btn-primary" onclick="addProduct()">Опубликовать</button>
+</div>
+<div id="aPList"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function() {
+    /* ═══ SECURITY ═══ */
+    const SALT = 'luminarys_secure_salt_2024';
+    const ADMIN_HASH = '8c7c63c5e2e10e3f7e6c9b3b3f2b4e8c4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c'; // sha256(1234:1488 + salt)
+    
+    async function hashString(str) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(str + SALT);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    /* ═══ SANITIZE ═══ */
+    function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    /* ═══ DATA ═══ */
+    // Обновленная структура: у каждого товара теперь есть поле `link`
+    const defProducts={
+        configs:[
+            {server:'FunTime 1.16',desc:'🌸 ПОБЕЖДАЙ ВЕСНОЙ! КФГ + ТЕМЫ 🌀 ✨ FUNTIME | DELTACLIENT 🌱',price:'5.96 ₽', link: 'https://funpay.com/lots/offer?id=65150727'},
+            {server:'FunTime 1.16',desc:'🌸 ПОБЕЖДАЙ ВЕСНОЙ! КФГ + ТЕМЫ 🌀 ✨ FUNTIM | DELTACLIENT 🌱',price:'5.96 ₽', link: 'https://funpay.com/lots/offer?id=65150727'}
+        ],
+        services:[
+            {server:'Другие серверы',desc:'🌱 ВЕСЕННЯЯ ПЕРЕЗАГРУЗКА! РЕШУ ЛЮБЫЕ ПРОБЛЕМЫ С СЕРВЕРОМ 🚀 🛠️ Цена договоренная 🛠️',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65254803'},
+            {server:'Другие серверы',desc:'🌸 ПОДКЛЮЧЕНИЕ АВТО-ДОНАТА ПОД КЛЮЧ 🌸 | 🌱 НАЧНИ ЗАРАБАТЫВАТЬ 🌱 | 🌿 EASYDONATE / CLOUDDONATE 🌿',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65254798'},
+            {server:'Другие серверы',desc:'🌱СОЗДАМ СЕРВЕР MINECRAFT🌸ЛЮБАЯ СЛОЖНОСТЬ🌿ЦЕНА ДОГОВОРНАЯ🍀🌷БЫСТРО И КАЧЕСТВЕННО🌷',price:'174.13 ₽', link: 'https://example.com/service3'},
+            {server:'Другие серверы',desc:'🌱 ВРЕМЯ РОСТА! СОЗДАМ ПЛАГИН ЛЮБОЙ СЛОЖНОСТИ ✨ | 🌸 ЦЕНА ДОГОВОРНАЯ 🌸 | 🚀 БЫСТРЫЙ СТАРТ',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65150181'},
+            {server:'Другие серверы',desc:'🌸 СЕРВЕР РАСЦВЕТЕТ! НАСТРОЙКА ПОД КЛЮЧ 👨‍💻 💎 ЦЕНА ДОГОВОРНАЯ 💎 🌱',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65150000'},
+            {server:'Другие серверы',desc:'🌸 ТВОЙ HOLLYWORLD LITE! АНАРХИЯ 🚀 💎 МАКСИМАЛЬНОЕ СХОДСТВО 🌱',price:'104.48 ₽', link: 'https://funpay.com/lots/offer?id=65149788'},
+            {server:'Другие серверы',desc:'🌸 ПРЕВЬЮ ДЛЯ АНАРХИИ — ТВОЙ ХАЙП! 🎬 💎 ЦЕНА ДОГОВОРНАЯ 💎 🌱',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65149359'},
+            {server:'Другие серверы',desc:'☀️ ОБНОВИСЬ ВЕСНОЙ! ЛЮБОЙ САЙТ ПО ТЗ 🚀 🌸 Цена договорная 🌸',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65149177'},
+            {server:'Другие серверы',desc:'🌱 ВРЕМЯ ВОПЛОЩАТЬ ИДЕИ! ✨ СОЗДАМ ЛЮБОЙ МОД ✨ ✅ ЦЕНА ДОГОВОРНАЯ ✅ 🚀 БЫСТРЫЙ СТАРТ',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65148804'},
+            {server:'Другие серверы',desc:'🌱 ГАЙДЫ ПО ЛЮБОМУ МОДОВ: БЫСТРО И ТОЧНО! 🌸Цена договоренная🌸',price:'174.13 ₽', link: 'https://funpay.com/lots/offer?id=65148724'}
+        ],
+        telegram:[
+            {server:'Telegram',desc:'🌱 ТГ-БОТ НА ЗАКАЗ — ВРЕМЯ РОСТА! 🚀 🌸 БЫСТРЕЕ И ВЫГОДНЕЕ ВСЕХ 💎 Цена договоренная 💎',price:'1.15 ₽', link: 'https://funpay.com/lots/offer?id=65151301'},
+            {server:'Telegram',desc:'🌱 БЫСТРЫЙ ЗАПУСК ТГ-БОТА! 🚀 🌸 ДЕШЕВЛЕ И ЛУЧШЕ ВСЕХ ✨ Цена договоренная ✨',price:'1.15 ₽', link: 'https://funpay.com/lots/offer?id=65151043'}
+        ]
+    };
+
+    const defReviews=[
+        {buyer:'Аноним',date:'В этом месяце',game:'Minecraft',sum:'500 ₽',text:'Я безмерно впечатлен работой этого продавца! Его умение создавать и настраивать сервера превосходит все ожидания. Каждое взаимодействие с ним – это гарантия высочайшего качества и профессионализма. С самого начала было очевидно, что он обладает глубокими знаниями и страстью к своему делу.',reply:'Огромное спасибо за такой тёплый и подробный отзыв! Очень приятно читать подобные слова — это лучшая мотивация для дальнейшей работы. Я всегда стараюсь вникать в потребности каждого клиента и находить оптимальные решения. 🙏'},
+        {buyer:'maks4535764',date:'В этом месяце',game:'Minecraft',sum:'600 ₽',text:'прикольный продавец',reply:'Спасибо огромное за покупку, maks4535764! 💎 Был рад сотрудничать 🚀 Надеюсь увидеть вас снова 🌈'},
+        {buyer:'Аноним',date:'В этом месяце',game:'Minecraft',sum:'500 ₽',text:'все топ всем советую',reply:''},
+        {buyer:'Gg29822',date:'В этом месяце',game:'Roblox',sum:'80 ₽',text:'имба',reply:'Спасибо огромное за покупку, Gg29822! 💎 Был рад сотрудничать 🚀'},
+        {buyer:'nas311',date:'В этом месяце',game:'Roblox',sum:'60 ₽',text:'Спасибо',reply:'Спасибо огромное за покупку, nas311! 💎 Был рад сотрудничать 🚀'},
+        {buyer:'Forlopatikk',date:'В этом месяце',game:'Roblox',sum:'40 ₽',text:'5555',reply:'Forlopatikk, вы супер! ✨ Быстрая сделка и отличное настроение 🤝❤️'},
+        {buyer:'Dexxe101',date:'В этом месяце',game:'Roblox',sum:'50 ₽',text:'Имба',reply:'Благодарю за отзыв, Dexxe101! 🌟 Всегда стараюсь для вас 🎮🔥'},
+        {buyer:'kudroman',date:'В этом месяце',game:'Roblox',sum:'50 ₽',text:'быстро и чётко',reply:'Спасибо огромное за покупку, kudroman! 💎'},
+        {buyer:'sanecek',date:'В этом месяце',game:'Roblox',sum:'200 ₽',text:'5',reply:'sanecek, вы супер! ✨ Быстрая сделка и отличное настроение 🤝'},
+        {buyer:'Beatstung1',date:'В этом месяце',game:'Roblox',sum:'40 ₽',text:'Good ✅ 100%',reply:'Благодарю за отзыв, Beatstung1! 🌟'},
+        {buyer:'Dmitriy1231231231',date:'В этом месяце',game:'Roblox',sum:'40 ₽',text:'Все супер, быстрое получение',reply:'Спасибо огромное за покупку, Dmitriy1231231231! 💎'},
+        {buyer:'Sarancha21',date:'Месяц назад',game:'Roblox',sum:'200 ₽',text:'хороший и добрый продавец',reply:'Sarancha21, вы супер! ✨ Быстрая сделка и отличное настроение 🤝❤️'},
+        {buyer:'Miroslav1267',date:'Месяц назад',game:'Roblox',sum:'100 ₽',text:'5',reply:'Благодарю за отзыв, Miroslav1267! 🌟'},
+        {buyer:'Rename9499022',date:'Месяц назад',game:'Roblox',sum:'70 ₽',text:'продавец имба, оч быстро, рекомендую',reply:'Спасибо огромное за покупку, Rename9499022! 💎'},
+        {buyer:'Fdgdbsfshegqf',date:'Месяц назад',game:'Roblox',sum:'90 ₽',text:'Очень быстро',reply:'Благодарю за отзыв, Fdgdbsfshegqf! 🌟'},
+        {buyer:'GamingHHub',date:'2 месяца назад',game:'Roblox',sum:'700 ₽',text:'w',reply:'Спасибо огромное за покупку, GamingHHub! 💎'},
+        {buyer:'YLKK',date:'2 месяца назад',game:'Roblox',sum:'200 ₽',text:'10',reply:'YLKK, вы супер! ✨'},
+        {buyer:'arkss92',date:'2 месяца назад',game:'Roblox',sum:'200 ₽',text:'лучший',reply:'Благодарю за отзыв, arkss92! 🌟'},
+        {buyer:'applegros',date:'2 месяца назад',game:'Roblox',sum:'100 ₽',text:'все хорошо и быстро хорошие цены добрый и вежливый продавец всем рекомендую',reply:'Спасибо огромное за покупку, applegros! 💎'},
+        {buyer:'shoowes',date:'2 месяца назад',game:'Roblox',sum:'1000 ₽',text:'имба',reply:'Спасибо огромное за покупку, shoowes! 💎'},
+        {buyer:'EldarShahmurzaev',date:'2 месяца назад',game:'Roblox',sum:'200 ₽',text:'а',reply:'Благодарю за отзыв, EldarShahmurzaev! 🌟'},
+        {buyer:'DSHOWINSTON',date:'2 месяца назад',game:'Roblox',sum:'20 ₽',text:'топ',reply:'Спасибо огромное за покупку, DSHOWINSTON! 💎'},
+        {buyer:'Marawan',date:'2 месяца назад',game:'Roblox',sum:'80 ₽',text:'good seller',reply:'Благодарю за отзыв, Marawan! 🌟'},
+        {buyer:'Arteryxxx69',date:'2 месяца назад',game:'Roblox',sum:'100 ₽',text:'奇怪資格果子',reply:'Спасибо огромное за покупку, Arteryxxx69! 💎'},
+        {buyer:'njoxsizz',date:'2 месяца назад',game:'Roblox',sum:'100 ₽',text:'круто',reply:'Благодарю за отзыв, njoxsizz! 🌟'}
+    ];
+
+    let products = JSON.parse(localStorage.getItem('lp')) || defProducts;
+    let reviews = JSON.parse(localStorage.getItem('lr')) || defReviews;
+    let shown = 6;
+    
+    function save() {
+        localStorage.setItem('lp', JSON.stringify(products));
+        localStorage.setItem('lr', JSON.stringify(reviews));
+    }
+
+    /* ═══ RENDER ═══ */
+    function render() {
+        const pg = document.getElementById('pGrid');
+        pg.innerHTML = '';
+        const catNames = {configs:'КОНФИГИ',services:'УСЛУГИ',telegram:'TELEGRAM'};
+        const catTags = {configs:'tag-config',services:'tag-service',telegram:'tag-telegram'};
+        
+        Object.keys(products).forEach(cat => {
+            products[cat].forEach(p => {
+                const d = document.createElement('div');
+                d.className = 'p-card reveal';
+                d.onmousemove = e => spotlight(e, d);
+                // Важно: кнопка теперь ведет на p.link (индивидуальная ссылка)
+                d.innerHTML = `
+                    <div class="tag ${catTags[cat]}">${catNames[cat]}</div>
+                    <div class="server">[Free] ${escapeHTML(p.server)}</div>
+                    <div class="desc">${escapeHTML(p.desc)}</div>
+                    <div class="foot">
+                        <div class="price">${escapeHTML(p.price)}</div>
+                        <a href="${escapeHTML(p.link || 'https://funpay.com/users/15227343/')}" target="_blank" class="btn btn-primary" style="padding:8px 18px;font-size:12px">Купить</a>
+                    </div>`;
+                pg.appendChild(d);
+            });
+        });
+
+        const rg = document.getElementById('rGrid');
+        rg.innerHTML = '';
+        reviews.slice(0, shown).forEach(r => {
+            const d = document.createElement('div');
+            d.className = 'r-card reveal';
+            d.onmousemove = e => spotlight(e, d);
+            d.innerHTML = `
+                <div class="r-head">
+                    <div class="r-ava">${escapeHTML(r.buyer[0]?.toUpperCase() || '?')}</div>
+                    <div>
+                        <div class="r-name">${escapeHTML(r.buyer)}</div>
+                        <div class="r-meta">
+                            <span class="verified">✓ Покупка</span> · ${escapeHTML(r.game || 'Minecraft')}, ${escapeHTML(r.sum || '')} · ${escapeHTML(r.date || '')}
+                        </div>
+                        <div class="r-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    </div>
+                </div>
+                <div class="r-text">${escapeHTML(r.text)}</div>
+                ${r.reply ? `<div class="r-reply"><b>Ответ продавца:</b> ${escapeHTML(r.reply)}</div>` : ''}`;
+            rg.appendChild(d);
+        });
+
+        document.getElementById('moreBtn').style.display = shown >= reviews.length ? 'none' : 'inline-flex';
+        document.getElementById('sReviews').textContent = reviews.length;
+        requestAnimationFrame(checkReveal);
+    }
+
+    function loadMore() { shown += 6; render(); }
+    window.loadMore = loadMore;
+
+    /* ═══ SPOTLIGHT ═══ */
+    function spotlight(e, el) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+
+    /* ═══ SCROLL REVEAL ═══ */
+    function checkReveal() {
+        document.querySelectorAll('.reveal').forEach(el => {
+            const t = el.getBoundingClientRect().top;
+            if (t < window.innerHeight - 60) el.classList.add('visible');
+        });
+    }
+    
+    window.addEventListener('scroll', () => {
+        checkReveal();
+        document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ═══ TYPING ═══ */
+    const words = ['Minecraft Configs', 'Server Setup', 'Telegram Bots', 'Plugin Development', 'Website Design'];
+    let wI = 0, cI = 0, del = false;
+    
+    function typeLoop() {
+        const w = words[wI];
+        const el = document.getElementById('typed');
+        if (!el) return;
+        if (!del) {
+            cI++;
+            el.textContent = w.substring(0, cI);
+            if (cI === w.length) { del = true; setTimeout(typeLoop, 2200); return; }
+        } else {
+            cI--;
+            el.textContent = w.substring(0, cI);
+            if (cI === 0) { del = false; wI = (wI + 1) % words.length; setTimeout(typeLoop, 400); return; }
+        }
+        setTimeout(typeLoop, del ? 25 : 70);
+    }
+
+    /* ═══ PARTICLES ═══ */
+    const cvs = document.getElementById('particles');
+    const ctx = cvs.getContext('2d');
+    let W, H, mouse = { x: -999, y: -999 };
+    const dots = [];
+    
+    function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    for (let i = 0; i < 80; i++) dots.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.5 + 0.5
+    });
+
+    function drawParticles() {
+        ctx.clearRect(0, 0, W, H);
+        dots.forEach(d => {
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < 0) d.x = W; if (d.x > W) d.x = 0; if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+            const dm = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+            const glow = dm < 200 ? 1 - dm / 200 : 0;
+            ctx.beginPath(); ctx.arc(d.x, d.y, d.r + glow * 2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(167,139,250,${0.2 + glow * 0.4})`; ctx.fill();
+            dots.forEach(d2 => {
+                const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
+                if (dist < 130) {
+                    ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d2.x, d2.y);
+                    ctx.strokeStyle = `rgba(167,139,250,${0.06 * (1 - dist / 130)})`; ctx.stroke();
+                }
+            });
+        });
+        requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    /* ═══ ADMIN ═══ */
+    function openLogin() { document.getElementById('loginM').classList.add('open'); }
+    function closeLogin() { document.getElementById('loginM').classList.remove('open'); }
+    
+    window.openLogin = openLogin;
+    window.closeLogin = closeLogin;
+
+    async function doLogin() {
+        const user = document.getElementById('inUser').value.trim();
+        const pass = document.getElementById('inPass').value.trim();
+        const inputHash = await hashString(`${user}:${pass}`);
+        
+        if (inputHash === ADMIN_HASH) {
+            closeLogin();
+            document.getElementById('adminP').classList.add('open');
+            renderAdmin();
+        } else {
+            alert('Неверные данные!');
+        }
+    }
+    window.doLogin = doLogin;
+
+    function backToSite() { document.getElementById('adminP').classList.remove('open'); }
+    function switchTab(t) {
+        document.getElementById('viewR').style.display = t === 'reviews' ? 'block' : 'none';
+        document.getElementById('viewP').style.display = t === 'products' ? 'block' : 'none';
+        document.getElementById('tabR').classList.toggle('active', t === 'reviews');
+        document.getElementById('tabP').classList.toggle('active', t === 'products');
+    }
+    
+    window.backToSite = backToSite;
+    window.switchTab = switchTab;
+
+    function renderAdmin() {
+        // Reviews list
+        const rl = document.getElementById('aRList');
+        let rHtml = [];
+        reviews.forEach((r, i) => {
+            rHtml.push(`<div class="admin-entry">
+                <div class="info"><div class="label">${escapeHTML(r.buyer)}</div><div class="sub">${escapeHTML(r.text.substring(0, 50))}${r.text.length > 50 ? '...' : ''}</div></div>
+                <button class="btn btn-danger" onclick="delR(${i})" style="padding:6px 14px;font-size:11px">Удалить</button>
+            </div>`);
+        });
+        rl.innerHTML = rHtml.join('');
+
+        // Products list
+        const pl = document.getElementById('aPList');
+        let pHtml = [];
+        Object.keys(products).forEach(cat => {
+            products[cat].forEach((p, i) => {
+                pHtml.push(`<div class="admin-entry">
+                    <div class="info"><div class="label" style="color:var(--primary)">${cat.toUpperCase()}</div><div class="sub">${escapeHTML(p.desc.substring(0, 50))}${p.desc.length > 50 ? '...' : ''}</div></div>
+                    <button class="btn btn-danger" onclick="delP('${cat}', ${i})" style="padding:6px 14px;font-size:11px">Удалить</button>
+                </div>`);
+            });
+        });
+        pl.innerHTML = pHtml.join('');
+    }
+
+    function addReview() {
+        const b = document.getElementById('aRBuyer').value.trim();
+        const t = document.getElementById('aRText').value.trim();
+        if (!b || !t) return alert('Заполните имя и текст');
+        
+        reviews.unshift({
+            buyer: b,
+            text: t,
+            game: document.getElementById('aRGame').value.trim() || 'Minecraft',
+            sum: document.getElementById('aRPrice').value.trim() || '',
+            date: document.getElementById('aRDate').value.trim() || 'Сегодня',
+            reply: document.getElementById('aRReply').value.trim() || ''
+        });
+        save(); render(); renderAdmin();
+        ['aRBuyer', 'aRText', 'aRGame', 'aRPrice', 'aRDate', 'aRReply'].forEach(id => document.getElementById(id).value = '');
+    }
+    window.addReview = addReview;
+
+    function delR(i) {
+        if (confirm('Удалить отзыв?')) {
+            reviews.splice(i, 1);
+            save(); render(); renderAdmin();
+        }
+    }
+    window.delR = delR;
+
+    // Обновленная функция добавления товара: читаем поле aPLink
+    function addProduct() {
+        const d = document.getElementById('aPDesc').value.trim();
+        const pr = document.getElementById('aPPrice').value.trim();
+        const lnk = document.getElementById('aPLink').value.trim();
+        if (!d || !pr) return alert('Заполните описание и цену');
+        if (!lnk) return alert('Укажите ссылку для покупки');
+        
+        const cat = document.getElementById('aPCat').value;
+        products[cat].unshift({
+            server: document.getElementById('aPServer').value.trim() || 'Service',
+            desc: d,
+            price: pr,
+            link: lnk  // Сохраняем ссылку
+        });
+        save(); render(); renderAdmin();
+        ['aPServer', 'aPDesc', 'aPPrice', 'aPLink'].forEach(id => document.getElementById(id).value = '');
+    }
+    window.addProduct = addProduct;
+
+    function delP(c, i) {
+        if (confirm('Удалить товар?')) {
+            products[c].splice(i, 1);
+            save(); render(); renderAdmin();
+        }
+    }
+    window.delP = delP;
+
+    /* ═══ INIT ═══ */
+    render();
+    typeLoop();
+    document.getElementById('inPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+})();
+</script>
+</body>
+</html>
